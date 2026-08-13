@@ -1,0 +1,723 @@
+/* =========================================
+   AI ENGINEER PORTFOLIO THEME
+   ========================================= */
+
+:root {
+
+    /* Brand Colors */
+    --primary: #00d4aa;
+    --primary-light: #36e6c2;
+    --secondary: #3b82f6;
+    --accent: #8b5cf6;
+    --accent2: #f97316;
+
+    /* Background */
+    --bg: #f5f7fb;
+    --surface: rgba(255,255,255,.82);
+    --card: rgba(255,255,255,.90);
+
+    /* Text */
+    --text: #0f172a;
+    --muted: #64748b;
+
+    /* Borders */
+    --border: rgba(15,23,42,.08);
+
+    /* Shadows */
+    --shadow-sm: 0 8px 20px rgba(15,23,42,.06);
+    --shadow-md: 0 20px 40px rgba(15,23,42,.10);
+    --shadow-lg: 0 30px 60px rgba(15,23,42,.15);
+
+    --radius: 20px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* =========================================
+   BODY
+   ========================================= */
+
+body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    color: var(--text);
+    line-height: 1.7;
+
+    background:
+        radial-gradient(circle at 10% 10%,
+            rgba(0,212,170,.10),
+            transparent 25%),
+
+        radial-gradient(circle at 90% 0%,
+            rgba(59,130,246,.10),
+            transparent 25%),
+
+        radial-gradient(circle at 50% 100%,
+            rgba(139,92,246,.08),
+            transparent 30%),
+
+        linear-gradient(
+            180deg,
+            #ffffff,
+            #f8fafc,
+            #eef4ff
+        );
+
+    min-height: 100vh;
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+header {
+    position: relative;
+    overflow: hidden;
+
+    text-align: center;
+    padding: 6rem 1rem 5rem;
+
+    background:
+        linear-gradient(
+            135deg,
+            #071426,
+            #0f172a,
+            #0b3b4f
+        );
+
+    color: white;
+}
+
+/* AI GRID EFFECT */
+
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,.05) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.05) 1px,
+            transparent 1px
+        );
+
+    background-size: 40px 40px;
+}
+
+/* Glow */
+
+header::after {
+    content: "";
+    position: absolute;
+
+    width: 600px;
+    height: 600px;
+
+    top: -250px;
+    right: -150px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0,212,170,.25),
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+header h1 {
+    position: relative;
+    z-index: 2;
+
+    font-size: 4rem;
+    font-weight: 600;
+
+    letter-spacing: -2px;
+
+    margin-bottom: .5rem;
+}
+
+header p {
+    position: relative;
+    z-index: 2;
+
+    font-size: 1.2rem;
+    opacity: .9;
+
+    max-width: 700px;
+    margin: auto;
+}
+
+/* =========================================
+   CONTACT INFO
+   ========================================= */
+
+.highlight {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 2rem;
+}
+
+.highlight span {
+
+    text-decoration: none;
+    color: white;
+
+    padding: 12px 18px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,212,170,5),
+            rgba(59,130,246,.5)
+        );
+
+    border: 1px solid rgba(255,255,255,.15);
+
+    backdrop-filter: blur(20px);
+
+    transition: .3s ease;
+}
+
+.highlight span:hover {
+
+    transform: translateY(-4px);
+
+    background: rgba(255,255,255,.18);
+}
+
+/* =========================================
+   CONTACT INFO
+   ========================================= */
+
+.contact-info {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 2rem;
+}
+
+.contact-info a,
+.contact-info span {
+
+    text-decoration: none;
+    color: white;
+
+    padding: 12px 18px;
+
+    border-radius: 999px;
+
+    background: rgba(255,255,255,.20);
+
+    border: 1px solid rgba(255,255,255,.25);
+
+    backdrop-filter: blur(20px);
+
+    transition: .3s ease;
+}
+
+.contact-info a:hover {
+
+    transform: translateY(-4px);
+
+    background: rgba(255,255,255,.18);
+}
+
+/* =========================================
+   MAIN
+   ========================================= */
+
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 4rem 1.5rem;
+}
+
+/* =========================================
+   SECTION
+   ========================================= */
+
+section {
+    margin-bottom: 5rem;
+}
+
+section h2 {
+
+    position: relative;
+
+    display: inline-block;
+
+    font-size: 2.3rem;
+    font-weight: 600;
+
+    letter-spacing: -.5px;
+
+    margin-bottom: 2rem;
+}
+
+section h2::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -10px;
+
+    width: 90px;
+    height: 5px;
+
+    border-radius: 999px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--primary),
+            var(--secondary)
+        );
+}
+
+/* =========================================
+   GLASS CARDS
+   ========================================= */
+
+.about,
+.experience-item {
+
+    background: var(--card);
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    border: 1px solid rgba(255,255,255,.5);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow-sm);
+}
+
+/* =========================================
+   ABOUT
+   ========================================= */
+
+.about {
+    position: relative;
+    transition: all 5s ease;
+    padding: 2rem;
+}
+
+.about p {
+
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    text-align: justify;
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+.about span {
+
+    color: var(--muted);
+}
+
+.about-concise ul, 
+.about-full ul {
+    list-style-position: outside; /* Keeps text wrapped neatly */
+    padding-left: 20px;          /* Adjust this to move the bullets right/left */
+    margin-bottom: 1rem;
+    color: var(--muted);
+}
+
+.about-concise {
+    display: block;
+}
+
+.about-full {
+    display: none;
+}
+
+/* On hover of the container, swap them */
+.about:hover .about-concise {
+    display: none;
+}
+
+.about:hover .about-full {
+    display: block;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    margin-top:50px;
+}
+
+.stat-card{
+    background:white;
+    padding:30px;
+    text-align:center;
+    border-radius:12px;
+    border:1px solid var(--border);
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.stat-card h3 {
+    font-size: 20px;
+    background: linear-gradient(135deg, rgba(0, 212, 170, 1), rgba(59, 130, 246, 1));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.stat-card p {
+    font-style: italic;
+    text-align:center;
+    margin: 0;
+}
+
+/* =========================================
+   EXPERIENCE
+   ========================================= */
+
+.experience-item {
+
+    position: relative;
+
+    padding: 1.8rem;
+
+    margin-bottom: 1.5rem;
+
+    transition: .3s ease;
+}
+
+.experience-item:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow: var(--shadow-lg);
+}
+
+.experience-item::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 5px;
+
+    border-radius: 20px 20px 0 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--primary),
+            var(--secondary),
+            var(--accent)
+        );
+}
+
+/* HEADER */
+
+.experience-header {
+    cursor: pointer;
+}
+
+.experience-header h3 {
+
+    font-size: 1.35rem;
+    font-weight: 700;
+
+    margin-bottom: .5rem;
+}
+
+/* COMPANY */
+
+.company {
+
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+
+    color: var(--primary);
+
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* META */
+
+.meta {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: .75rem;
+
+    margin-top: 1rem;
+}
+
+.badge {
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,212,170,.10),
+            rgba(59,130,246,.10)
+        );
+
+    color: var(--secondary);
+
+    font-size: .85rem;
+    font-weight: 600;
+
+    padding: .45rem .9rem;
+
+    border-radius: 999px;
+
+    border: 1px solid rgba(59,130,246,.15);
+}
+
+/* DETAILS */
+
+.experience-details {
+
+    display: none;
+
+    margin-top: 1.5rem;
+
+    color: var(--muted);
+}
+
+.experience-details ul {
+    padding-left: 1.25rem;
+}
+
+.experience-details li {
+    margin-bottom: .8rem;
+}
+
+.experience-period {
+
+    padding: .5rem 1rem;
+
+    border-radius: 15px;
+
+    font-size: .9rem;
+    font-weight: 600;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,212,170,.08),
+            rgba(59,130,246,.08)
+        );
+
+    border: 1px solid rgba(0,212,170,.15);
+
+    transition: .3s ease;
+}
+
+.experience-periods {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+/* =========================================
+   SKILLS
+   ========================================= */
+
+.skills {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.skill {
+
+    padding: .75rem 1rem;
+
+    border-radius: 999px;
+
+    font-size: .9rem;
+    font-weight: 600;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,212,170,.08),
+            rgba(59,130,246,.08)
+        );
+
+    border: 1px solid rgba(0,212,170,.15);
+
+    transition: .3s ease;
+}
+
+.skill:hover {
+
+    transform: translateY(-4px);
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    color: white;
+}
+
+/* =========================================
+   DOWNLOAD BUTTON
+   ========================================= */
+
+.download-btn {
+
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+
+    padding: 15px 26px;
+
+    border-radius: 14px;
+
+    text-decoration: none;
+
+    color: white;
+
+    font-weight: 700;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    box-shadow:
+        0 15px 35px rgba(0,212,170,.25);
+
+    transition: .3s ease;
+}
+
+.download-btn:hover {
+
+    transform:
+        translateY(-4px)
+        scale(1.02);
+
+    box-shadow:
+        0 25px 50px rgba(0,212,170,.35);
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+footer {
+
+    text-align: center;
+
+    padding: 2rem;
+
+    color: var(--muted);
+}
+
+/* =========================================
+   AI GLOW
+   ========================================= */
+
+.glow {
+    position: relative;
+}
+
+.glow::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: -2px;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,212,170,.4),
+            rgba(59,130,246,.4)
+        );
+
+    filter: blur(18px);
+
+    opacity: .25;
+
+    z-index: -1;
+}
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 4rem 1rem;
+    }
+
+    header h1 {
+        font-size: 2.6rem;
+    }
+
+    header p {
+        font-size: 1rem;
+    }
+
+    section h2 {
+        font-size: 1.8rem;
+    }
+
+    .experience-item {
+        padding: 1.4rem;
+    }
+
+    .meta {
+        flex-direction: column;
+        gap: .5rem;
+    }
+}
