@@ -1,5 +1,45 @@
-// Expand/Collapse Experience
-document.querySelectorAll(".experience-header").forEach(header => {
+document.getElementById("contactForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    const name = document.getElementById('user-name-main').value.trim();
+    const email = document.getElementById('user-email-main').value.trim();
+    const message = document.getElementById('user-message-main').value.trim();
+
+    // EmailJS sending
+    emailjs.send("service_m6xi1so", "template_6wzitzb", {
+        name: name,
+        email: email,
+        message: message,
+        subject: "Exciting Career Opportunity!!! Let's Connect!!!"
+    })
+    .then(() => {
+
+        document.getElementById("successMsg")
+        .style.display = "block";
+
+        })
+        .catch((err) => {
+            console.error(err);
+            alert("Failed to send email. Please try again.");
+        });
+
+
+    this.reset();
+});
+
+document.querySelectorAll('.dynamic-year').forEach(el => {
+    const currentYear = new Date().getFullYear();
+    const startYear = parseInt(el.getAttribute('data-start-year'));
+    const duration = currentYear - startYear;
+        
+        // Updates the text content to "X+ years"
+    el.textContent = `${duration}+ years`;
+});
+
+document.querySelectorAll(".job-item").forEach(header => {
     header.addEventListener("click", () => {
         const details = header.nextElementSibling;
         details.style.display = details.style.display === "block" ? "none" : "block";
@@ -23,28 +63,3 @@ document.getElementById('downloadResume').addEventListener('click', async functi
 
     window.URL.revokeObjectURL(url); // cleanup
 });
-
-document.querySelectorAll('.dynamic-year').forEach(el => {
-    const currentYear = new Date().getFullYear();
-    const startYear = parseInt(el.getAttribute('data-start-year'));
-    const duration = currentYear - startYear;
-        
-        // Updates the text content to "X+ years"
-    el.textContent = `${duration}+ years`;
-});
-
-/*
-AWS S3 CORS Policy Explanation:
-
-[
-    {
-        "AllowedHeaders": ["*"],       // Allow all headers in the request (e.g., Authorization, Content-Type)
-        "AllowedMethods": ["GET"],     // Only allow GET requests to access S3 objects
-        "AllowedOrigins": ["*"],       // Allow requests from any origin (any website)
-        "ExposeHeaders": []            // No headers are exposed to the browser in the response
-    }
-]
-
-This policy allows any website to fetch S3 objects via GET requests, 
-with any request headers, but does not expose any response headers to the client.
-*/

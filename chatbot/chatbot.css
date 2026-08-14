@@ -362,26 +362,29 @@
 }
 
 #chatbot-input {
+    /* 1. Reset host site global textarea overrides */
+    box-sizing: border-box !important;
+    display: block !important;
+    width: 100% !important;
+    
+    /* 2. Force compact baseline height */
+    min-height: 80px !important;
+    height: 80px !important;
+    max-height: 120px !important;
 
-    width: 100%;
+    /* 3. Balanced padding (Top/Bottom 10px, Left/Right 14px) */
+    padding: 10px 14px !important;
+    line-height: 1.4 !important;
 
+    /* 4. Styling & Aesthetics */
     border: 1px solid #dbeafe;
-
     background: #f8fafc;
-
-    border-radius: 14px;
-
-    padding: 25px;
-
-    resize: none;
-
+    border-radius: 12px;
     font-size: .95rem;
-
     font-family: inherit;
-
+    resize: none;
     outline: none;
-
-    transition: .2s ease;
+    transition: border-color .2s ease, background-color .2s ease;
 }
 
 /* ===================================
